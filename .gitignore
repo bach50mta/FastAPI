@@ -9,3 +9,6 @@ test.db
 .pytest_cache/
 
 AGENTS.md
+
+frontend/node_modules/
+frontend/dist/
