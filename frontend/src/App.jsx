@@ -1,7 +1,9 @@
 import {useState, useEffect} from 'react'
+import {Toaster, toast} from "react-hot-toast"
 import api from './api'
 import Dashboard from './components/Dashboard'
 import Products from './components/Products'
+import Layout from "./components/Layout";
 
 export default function App() {
     const [username, setUsername] = useState("")
@@ -37,6 +39,7 @@ export default function App() {
             // GỌi GET/auth/me để lấy thông tin user (id, username, role)
             const me = await api.get("/auth/me");
             setUser(me.data);
+            toast.success("Đăng nhập thành công!");
         } catch (err) {
             setError(err.response?.data?.detail || "Đăng nhập thất bại!");
         }
@@ -53,45 +56,21 @@ export default function App() {
     // 4. Giao diện khi đã đăng nhập
     if (user) {
         return (
-            <div className="min-h-screen bg-gray-100">
-                <nav className="flex gap-2">
-                    <button
-                        onClick={() => setTab("dashboard")}
-                        className={`px-3 py-1.5 rounded-lg text-sm font-medium cursor-pointer ${
-                            tab === "dashboard" ? "bg-blue-600 text-white" : "text-gray-600 hover:bg-gray-100"
-                        }`}
+                <>
+                    <Toaster position="top-right"/>
+                    <Layout
+                        user={user}
+                        activeTab={tab}
+                        onChangeTab={setTab}
+                        onLogout={handleLogout}
                     >
-                        Tổng quan
-                    </button>
-                    <button
-                        onClick={() => setTab("products")}
-                        className={`px-3 py-1.5 rounded-lg text-sm font-medium cursor-pointer ${
-                            tab === "products" ? "bg-blue-600 text-white" : "text-gray-600 hover:bg-gray-100"
-                        }`}
-                    >
-                        Sản phẩm
-                    </button>
-                </nav>
-                <header className="bg-white shadow-sm px-6 py-4 flex items-center justify-between">
-                    <h1 className="text-xl font-bold text-blue-600">Quản Lý Bán Hàng & Kho</h1>
-                    <div className="flex items-center gap-4">
-                        <span className="text-sm text-gray-600">
-                            Xin chào, <b>{user.username}</b>
-                        </span>
-                        <button
-                            onClick={handleLogout}
-                            className="bg-red-500 hover:bg-red-600 text-white text-sm px-4 py-1.5 rounded-lg cursor-pointer"
-                        >
-                            Đăng xuất
-                        </button>
-                    </div>
-                </header>
-
-                <main className="max-w-5xl mx-auto p-6">
-                    {tab === "dashboard" && <Dashboard />}
-                    {tab === "products" && <Products user={user} />}
-                </main>
-            </div>
+                        {tab === "dashboard" && <Dashboard/>}
+                        {tab === "products" && <Products user={user}/>}
+                        {tab === "orders" && (
+                            <p className="text-slate-500">Màn hình Bán hàng & Đơn (làm ở bước tiếp theo!)</p>
+                        )}
+                    </Layout>
+                </>
         );
     }
 
