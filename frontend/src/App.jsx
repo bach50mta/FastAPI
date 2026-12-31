@@ -4,6 +4,7 @@ import api from './api'
 import Dashboard from './components/Dashboard'
 import Products from './components/Products'
 import Layout from "./components/Layout";
+import Orders from './components/Orders';
 
 export default function App() {
     const [username, setUsername] = useState("")
@@ -66,9 +67,7 @@ export default function App() {
                     >
                         {tab === "dashboard" && <Dashboard/>}
                         {tab === "products" && <Products user={user}/>}
-                        {tab === "orders" && (
-                            <p className="text-slate-500">Màn hình Bán hàng & Đơn (làm ở bước tiếp theo!)</p>
-                        )}
+                        {tab === "orders" && <Orders />}
                     </Layout>
                 </>
         );
